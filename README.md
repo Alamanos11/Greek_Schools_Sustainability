@@ -93,4 +93,4 @@ time of each response, which the timing analysis uses.
 ## Licence and citation
 
 See `LICENSE`. Please cite the article and the archived version of this repository
-(Zenodo, https://doi.org/10.5281/zenodo.[DOI]).
+(Zenodo, https://doi.org/10.5281/zenodo.DOI: 10.5281/zenodo.24681448).
