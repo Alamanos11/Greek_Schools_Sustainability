@@ -1,4 +1,8 @@
 # =====================================================================
+# Third revision (R4; second report of Reviewer 3): perceived barriers are scored from the nine items of the
+# archived questionnaire (BAR_1-BAR_9). BAR_10 is present in the data file but absent
+# from the archived questionnaire and its wording cannot be recovered, so it enters no
+# score. Results with the earlier ten-item score: revision_R4_analyses.R (U2).
 #  REVISION ANALYSES (Round 1, Reviewer 3) — Education for Sustainability,
 #  Democracy & Equality in Greek Primary Education (N = 391)
 #
@@ -98,7 +102,7 @@ bel_ideal <- c("BEL_1", "BEL_2", "BEL_4", "BEL_8")
 bel_crit  <- c("rBEL_3", "rBEL_5", "rBEL_6", "rBEL_7", "rBEL_9")   # critical stance (formerly "gap")
 esd_set   <- c("ESD_1", "ESD_2", "rESD_3", "ESD_4", "ESD_5", "ESD_6", "rESD_7", "ESD_8", "ESD_9")
 eqd_set   <- c("EQD_1", "EQD_2", "rEQD_3", "EQD_4", "rEQD_5", "EQD_6", "EQD_7", "EQD_8", "rEQD_9")
-bar_set   <- paste0("BAR_", 1:10)
+bar_set   <- paste0("BAR_", 1:9)   # R4: nine items of the archived questionnaire
 app_self  <- c("APP_1", "APP_2", "APP_3", "APP_4", "APP_5", "APP_9")
 esd_pos   <- c("ESD_1", "ESD_2", "ESD_4", "ESD_5", "ESD_6", "ESD_8", "ESD_9")
 eqd_pos   <- c("EQD_1", "EQD_2", "EQD_4", "EQD_6", "EQD_7", "EQD_8")
@@ -113,7 +117,7 @@ d <- d %>% mutate(IDEALc = cm(IDEAL), CRITc = cm(CRIT), ESDc = cm(ESD), BARc = c
                   ESDposc = cm(ESDpos))
 m1 <- lm(EQD ~ IDEALc + CRITc + ESDc + BARc, data = d)
 cat("Model 1 replication: R2 =", r3(summary(m1)$r.squared), "\n"); print(r3(coef(m1)))
-stopifnot(abs(summary(m1)$r.squared - 0.492) < 0.001)
+stopifnot(abs(summary(m1)$r.squared - 0.491) < 0.001)
 
 suppressPackageStartupMessages(library(lme4))
 bg <- "gender + age + years_experience + education_level + school_area + specialty_grp + training_sustainability + training_democracy + rfcdc_known"

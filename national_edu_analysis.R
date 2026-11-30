@@ -1,4 +1,8 @@
 # =====================================================================
+# Third revision (R4; second report of Reviewer 3): perceived barriers are scored from the nine items of the
+# archived questionnaire (BAR_1-BAR_9). BAR_10 is present in the data file but absent
+# from the archived questionnaire and its wording cannot be recovered, so it enters no
+# score. Results with the earlier ten-item score: revision_R4_analyses.R (U2).
 #  NATIONAL ANALYSIS — Education for Sustainability, Democracy & Equality
 #  in Greek Primary Education
 #
@@ -189,7 +193,7 @@ stopifnot(all(d$BEL_3 + d$rBEL_3 == 6, na.rm = TRUE))
 bel_set <- c("BEL_1","BEL_2","rBEL_3","BEL_4","rBEL_5","BEL_6","rBEL_7","BEL_8","rBEL_9")
 esd_set <- c("ESD_1","ESD_2","rESD_3","ESD_4","ESD_5","ESD_6","rESD_7","ESD_8","ESD_9")
 eqd_set <- c("EQD_1","EQD_2","rEQD_3","EQD_4","rEQD_5","EQD_6","EQD_7","EQD_8","rEQD_9")
-bar_set <- paste0("BAR_", 1:10)
+bar_set <- paste0("BAR_", 1:9)   # R4: nine items of the archived questionnaire
 app_set <- paste0("APP_", 1:9)
 
 # Belief subscales (see the EFA in STEP 5b, which is run on THIS sample).
@@ -269,7 +273,7 @@ alphas <- tibble(
   Scale  = c("Sustainability beliefs (full, 9 items)", "ESD practices",
              "Equality & democratic practices", "Barriers",
              "Overall appraisal (full, 9 items)"),
-  Items  = c(9, 9, 9, 10, 9),
+  Items  = c(9, 9, 9, length(bar_set), 9),   # R4: barriers k from bar_set
   Alpha  = round(c(alpha_bel$total$raw_alpha, alpha_esd$total$raw_alpha,
                    alpha_eqd$total$raw_alpha, alpha_bar$total$raw_alpha,
                    alpha_app$total$raw_alpha), 3),

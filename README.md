@@ -1,154 +1,96 @@
 # Education for sustainability in Greek primary schools: national teacher survey (N = 391)
 
-Data and analysis code accompanying the article. The survey asked primary teachers
-working in Greek public schools about their beliefs concerning education for
-sustainability, the classroom practices they report, the barriers they perceive and
-their appraisal of their own implementation.
+Data and analysis code for the article *Widely held values, costly practices: beliefs, reported
+practice and perceived barriers in education for sustainability among Greek primary teachers*
+(Sustainability). The survey asked teachers in Greek public primary schools about their beliefs
+concerning education for sustainability (ESD), the classroom practices they report, the barriers
+they perceive and their appraisal of their own implementation.
 
-- Sample: 391 teachers
+- Sample: 391 teachers, recruited through a nationally circulated link (non-probability sample)
 - Fieldwork: 22 May – 30 September 2026
-- Instrument: 46 five-point Likert items in five blocks, plus background questions
+- Instrument: 45 five-point items in the archived questionnaire, plus background questions
+  (the data file holds one further barrier item, `BAR_10`; see *Known features* below)
 - Language of administration: Greek
 
-Everything reported in the article and its Supplementary Information is produced by
-the three scripts in `code/` from the two files in `data/`.
-
----
+Every figure, table and statistic in the article and its Supplementary Information is produced
+by the scripts below from the two data files.
 
 ## Contents
 
-```
-data/     national_N391_teaching_dataset.csv   responses, one row per teacher
-          item_cost_coding.csv                 institutional-cost codes, three coders
-code/     national_edu_analysis.R              main analysis
-          robustness_checks.R                  alternative estimators
-          paper_figures.R                      figures and tables of the article
-README.md
-```
+| File | What it is |
+|---|---|
+| `national_N391_teaching_dataset.csv` | Responses, one row per teacher |
+| `item_cost_coding.csv` | Institutional-cost codes of the practice items, three coders |
+| `national_edu_analysis.R` | Main analysis: scores, reliability, factor analyses, 54 background comparisons, Models 1–3 |
+| `robustness_checks.R` | Bootstrap, MM-estimator, adjustment for background, careless-responding screen, latent-variable model |
+| `revision_analyses.R` | Analyses added in the first revision (crossed random-effects models, ω and HTMT, equivalence curve, blocks, method factor, reverse path model) |
+| `revision_R3_analyses.R` | Analyses added in the second revision (explanatory item-response models, thresholds, wording factor, Eurostat comparison and weights, timing, staffing proxies) |
+| `revision_R4_analyses.R` | Analyses added in the third revision (cross-level interaction intervals and equivalence, nine- vs ten-item barriers score, critical-stance item correlations, barriers by period, degrees of freedom) |
+| `paper_figures_R4.R` | Figures 1–4 of the article |
+| `paper_figures.R` | Tables and the figures of the first submission |
 
 ## Reproducing the analysis
 
-R 4.3 or later. The scripts install any missing package on first run
-(R 4.4.3; tidyverse 2.0.0, psych 2.6.5, lavaan 0.7-2, sandwich 3.1-3, lmtest 0.9-40,
-effectsize 1.0.3, sjPlot 2.9.0, boot 1.3-31, car 3.1-5, broom 1.0.7, ggforce 0.5.0,
-ggtext 0.2.0).
+R 4.3.3 with lavaan 0.6-17, lme4 1.1-35.1, lmerTest 3.1-3, ordinal 2023.12-4, psych 2.4.1,
+GPArotation 2024.2-1, sandwich 3.1-0, lmtest 0.9-40, robustbase 0.99-2, boot 1.3-30,
+effectsize 0.8.6, sjPlot 2.8.15, tidyverse 2.0.0 and ggplot2 3.4.4 (the versions of the
+archived run). Other versions give the same estimates; bootstrap intervals can differ in the
+third decimal.
 
-Set the working directory to this folder and run, in this order:
-
-```r
-source("code/national_edu_analysis.R")   # -> outputs/results_national/
-source("code/robustness_checks.R")       # -> outputs/results_national/robustness_output.txt
-source("code/paper_figures.R")           # -> outputs/paper_outputs/
-```
-
-The scripts contain no absolute paths. Each locates `data/` by searching the
-working directory, its own folder and their parents; alternatively, set the
-environment variable `ESD_PROJECT_DIR` to this folder. None of them calls `setwd()`.
-The three scripts are independent: each reads the data file directly and can be run
-on its own.
-
-`set.seed(2026)` is set in all three, so the bootstrap intervals, the parallel
-analysis and the figure jitter reproduce exactly.
-
----
+Put the two data files in the working directory (or set the environment variable
+`ESD_PROJECT_DIR` to their folder) and run each script with `Rscript`, for example
+`Rscript revision_R4_analyses.R`. The scripts are independent: each reads the data and builds
+the construct scores itself. Each sets `set.seed(2026)`, so bootstrap intervals, parallel
+analyses and figure jitter reproduce exactly. Outputs are written to subfolders of the
+working directory.
 
 ## Measures
 
-Six construct scores, each the mean of its items; a score is computed only when
-every item in the scale is answered. There are no missing values on the 46 items.
+Construct scores are the mean of their items; there are no missing values on any rated item.
 
 | Construct | Items | α |
 |---|---|---|
 | Idealistic beliefs | 4 | .72 |
-| Perceived implementation gap | 5 | .78 |
+| Critical stance toward ESD | 5 | .78 |
 | ESD practices | 9 | .84 |
 | Equality and democratic practices | 9 | .79 |
-| Perceived barriers | 10 | .86 |
+| Perceived barriers | 9 (`BAR_1`–`BAR_9`) | .84 |
 | Self-rated implementation | 6 | .78 |
 
-Nine items were negatively worded by design and are reverse-scored. `BEL_6` is
-reverse-scored in addition, on the factor-analytic grounds set out in Step 5b of
-`code/national_edu_analysis.R`.
+Nine items were negatively worded by design and are reverse-scored. `BEL_6` is reverse-scored
+in addition, on the factor-analytic grounds given in `national_edu_analysis.R` (Step 5b).
 
 ### Institutional-cost coding
 
-Each practice item carries a code on a three-level rubric, specified before the
-item-level response frequencies were examined:
+Each practice item carries a code on a three-level rubric specified before the response
+frequencies were examined: (1) no resource beyond classroom talk; (2) teacher planning time;
+(3) institutional resource (materials, budget, timetable change or an actor outside the
+classroom). Three coders worked independently and blind to the response distributions; the
+analysis uses the modal level. The codes describe what each activity is judged to require; they
+are not measurements of cost. Belief items are coded for completeness but enter only as a
+reference band in Figure 1.
 
-1. **No resource beyond classroom talk** — can be done alone, inside an ordinary
-   lesson, with nothing bought or booked.
-2. **Teacher planning time** — needs preparation, re-sequencing or coordination with
-   colleagues, but no external resource.
-3. **Institutional resource** — needs materials, budget, timetable change, or an
-   actor outside the classroom.
+## Known features of the instrument
 
-Three coders assigned a level to each item. Each worked alone, without sight of the
-others' assignments, and all were blind to the item response distributions at the
-time of coding, working from the item text and the rubric alone. The analysis uses
-the modal level of the three. Agreement was exact on 54% of items, every
-disagreement fell within one level, and every item had a majority level
-(Fleiss' κ = 0.49, ordinal Krippendorff's α = 0.70, Kendall's *W* = 0.80, *p* = .004).
-`code/paper_figures.R` also recomputes the gradient under each coder's assignment
-taken alone.
-
-Belief items describe an attitude rather than an activity. They are coded in
-`item_cost_coding.csv` for completeness but are excluded from the gradient and enter
-Figure 1 as a reference band only.
-
-The resulting ordering: ρ = −0.90 between coded cost and reported frequency within
-the sustainability items, ρ = −0.92 across all 13 coded practice items; mean
-proportion reporting the practice at 4–5 is 86.5% at level 1, 61.8% at level 2 and
-42.5% at level 3.
-
----
-
-## Analytic decisions
-
-**Inference of record.** Heteroscedasticity is present (Breusch–Pagan *p* < .001),
-so all regression inference uses HC3 robust standard errors. Classical OLS output is
-printed alongside.
-
-**Multiplicity.** The 54 teacher-characteristic comparisons are corrected as one
-family using Benjamini–Hochberg FDR. Uncorrected and corrected *p*-values are both
-reported. Post-hoc tests are run only where the corrected test survives.
-
-**Equivalence.** Where a null is interpreted as an absence of difference rather than
-as a failure to detect one, it is supported by a two one-sided tests procedure with
-bounds of ±0.35 *SD*, stated in advance.
-
-**Moderation.** The ESD × barriers interaction was tested and is not supported. The
-decision rule was fixed before inspection: the interaction counts as supported only
-if the robust test and the bootstrap interval agree. They do not (robust *p* = .076;
-95% BCa CI [−0.008, 0.193]; Δ*R*² = .006).
-
-**Mediation.** Indirect effects use 5,000 bootstrap resamples. The data are
-cross-sectional self-reports, so the model tests whether they are consistent with the
-proposed ordering, not that the ordering is causal.
-
-**Excluded measure.** `APP_COND` (2 items, perceived enabling conditions) is computed
-and reported descriptively but excluded from all inferential analysis. On the
-administered form this block carried the barriers instruction line above positively
-worded statements, so the response frame is not recoverable; the empirical signature
-is that it correlates positively with perceived barriers where the construct requires
-a negative correlation. Documented in Step 3 of `code/national_edu_analysis.R`.
-
-**Data quality.** Twenty-two respondents gave ten or more identical consecutive
-answers across the 46 items. The primary analysis uses the full sample; the screened
-sample is reported as a declared sensitivity check.
-
-**Known features of the instrument.** `BAR_10` appears in the dataset but not in the
-archived questionnaire and is labelled as undocumented wherever it appears. The RFCDC
-awareness item was three-level on the form and binary in the dataset; the skip-logic
-cross-tabulation is printed in Step 2. `specialty` was captured as an open field and
-is collapsed into three groups for analysis.
-
----
+- `BAR_10` is present in the data but absent from the archived questionnaire, which was copied
+  from the web form while the form was active; the form has since been closed and the item's
+  wording cannot be recovered. From the third revision on it enters no score or figure.
+  `revision_R4_analyses.R` (U2) reports every analysis with and without it.
+- On the web form the self-appraisal block appeared under the instruction of the barriers scale;
+  the two-item enabling-conditions subscale (`APP_7`, `APP_8`) is therefore reported
+  descriptively and excluded from inferential analysis.
+- The awareness item on the Reference Framework of Competences for Democratic Culture had three
+  options on the form but is stored in binary form.
+- Teaching post was an open field and is collapsed into three groups for analysis.
 
 ## Participants and consent
 
-Participation was voluntary, anonymous and preceded by an information page; the
-consent item is retained in the dataset (`consent`) and all 391 retained cases
-answered it affirmatively. No names, contact details, school identifiers, IP
-addresses or open-text responses were collected, and none appear in these files.
-Per-response submission timestamps are not retained: they enter no analysis, and a
-date-and-time stamp is a quasi-identifier when combined with the background variables.
+Participation was voluntary and anonymous and was preceded by an information page and a consent
+question; all 391 retained cases consented. No names, contact details, school identifiers, IP
+addresses or open-text responses were collected. The data file includes the submission date and
+time of each response, which the timing analysis uses.
+
+## Licence and citation
+
+See `LICENSE`. Please cite the article and the archived version of this repository
+(Zenodo, https://doi.org/10.5281/zenodo.[DOI]).

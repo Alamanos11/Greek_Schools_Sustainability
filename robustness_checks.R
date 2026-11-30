@@ -1,4 +1,8 @@
 # =====================================================================
+# Third revision (R4; second report of Reviewer 3): perceived barriers are scored from the nine items of the
+# archived questionnaire (BAR_1-BAR_9). BAR_10 is present in the data file but absent
+# from the archived questionnaire and its wording cannot be recovered, so it enters no
+# score. Results with the earlier ten-item score: revision_R4_analyses.R (U2).
 #  ROBUSTNESS CHECKS — alternative estimators for the Results section
 #
 #  Sample : N = 391 teachers
@@ -126,7 +130,7 @@ bel_ideal <- c("BEL_1","BEL_2","BEL_4","BEL_8")
 bel_gap   <- c("rBEL_3","rBEL_5","rBEL_6","rBEL_7","rBEL_9")
 esd_set   <- c("ESD_1","ESD_2","rESD_3","ESD_4","ESD_5","ESD_6","rESD_7","ESD_8","ESD_9")
 eqd_set   <- c("EQD_1","EQD_2","rEQD_3","EQD_4","rEQD_5","EQD_6","EQD_7","EQD_8","rEQD_9")
-bar_set   <- paste0("BAR_", 1:10)
+bar_set   <- paste0("BAR_", 1:9)   # R4: nine items of the archived questionnaire
 
 d$BEL_IDEAL <- rowMeans(d[bel_ideal])
 d$BEL_GAP   <- rowMeans(d[bel_gap])
